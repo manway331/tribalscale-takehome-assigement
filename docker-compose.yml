@@ -1,18 +1,16 @@
 services:
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: summary-api:latest
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
+    ports:
+      - 8003:8000
     volumes:
       - .:/app
 
   deepeval:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: summary-api:latest
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
@@ -22,9 +20,7 @@ services:
       - tooling
 
   e2e:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: summary-api:latest
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
