@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
+    volumes:
+      - .:/app
+
+  deepeval:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
+    volumes:
+      - .:/app
+    profiles:
+      - tooling
+
+  e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
+      API_BASE_URL: ${API_BASE_URL:-http://api:8000}
+    depends_on:
+      - api
+    volumes:
+      - .:/app
+    profiles:
+      - tooling
