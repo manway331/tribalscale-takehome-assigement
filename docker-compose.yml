@@ -1,6 +1,9 @@
 services:
   api:
     image: summary-api:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
@@ -11,6 +14,9 @@ services:
 
   deepeval:
     image: summary-api:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
@@ -21,6 +27,9 @@ services:
 
   e2e:
     image: summary-api:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SUMMARY_API_MODEL: ${SUMMARY_API_MODEL:-gemini-2.5-flash}
